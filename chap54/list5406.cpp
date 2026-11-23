@@ -12,9 +12,7 @@ Base constexpr ipower(Base base, Exp exp)
     }
     if (exp == Exp {}) {
         if (base == Base {}) {
-            {
-                throw std::domain_error("0 to 0th power is not allowed");
-            }
+            throw std::domain_error("0 to 0th power is not allowed");
         }
         return Base { 1 };
     }
@@ -47,8 +45,9 @@ public:
     void print(std::ostream &stream) const
     {
         stream << value_ / places10;
-        if (auto f = value_ % places10)
+        if (auto f = value_ % places10) {
             stream << '.' << std::setw(places) << std::setfill('0') << std::right << f;
+        }
     }
 
 private:
