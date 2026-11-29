@@ -1,9 +1,19 @@
+/** Listing 55-2. Constraining the copy Function’s Arguments */
 #include <iostream>
 #include <iterator>
 #include <ranges>
 #include <vector>
 
-#include "list5502.hh"
+template<class Input, class Output>
+Output
+copy(Input input, Output output)
+    requires std::ranges::input_range<Input> and std::output_iterator<Output, std::ranges::range_value_t<Input>>
+{
+    for (auto const &item : input) {
+        *output++ = item;
+    }
+    return output;
+}
 
 int
 main()

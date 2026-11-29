@@ -1,9 +1,20 @@
+/** Listing 55-5. Constraining the size Function */
 #include <concepts>
 #include <iostream>
 #include <vector>
 
 namespace sz {
-#include "list5505.hh"
+template<class T>
+    requires requires(T container) {
+        container.size();
+        typename T::size_type;
+        { container.size() } -> std::same_as<typename T::size_type>;
+    }
+auto
+size(T const &container)
+{
+    return container.size();
+}
 }
 
 int
