@@ -14,7 +14,6 @@ demonstrate_using_directive()
 void
 demonstrate_using_declaration()
 {
-    //   using std::ostream;
     typedef int ostream;
     ostream x { 0 };
     std::cout << x << '\n';
@@ -25,4 +24,5 @@ main()
 {
     demonstrate_using_directive();
     demonstrate_using_declaration();
+    return 0;
 }

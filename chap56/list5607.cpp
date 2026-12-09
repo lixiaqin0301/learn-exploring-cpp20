@@ -50,4 +50,5 @@ main()
 {
     test_simple();
     test_labeled();
+    return 0;
 }

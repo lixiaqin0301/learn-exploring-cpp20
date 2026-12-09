@@ -10,14 +10,8 @@
 namespace parser {
 class token {
 public:
-    token()
-        : text_ {}
-    {
-    }
-    token(std::string_view s)
-        : text_ { s }
-    {
-    }
+    token(): text_ { } { }
+    token(std::string_view s): text_ { s } { }
     token &operator=(std::string_view s)
     {
         text_ = s;
@@ -39,7 +33,7 @@ operator<(token const &a, token const &b)
 std::istream &
 operator>>(std::istream &in, parser::token &tok)
 {
-    std::string str {};
+    std::string str { };
     if (in >> str) {
         tok = str;
     }
@@ -67,10 +61,12 @@ main()
     using namespace parser;
     using namespace std;
 
-    map<token, long> tokens {};
-    token tok {};
+    map<token, long> tokens { };
+    token tok { };
     while (cin >> tok) {
         ++tokens[tok];
     }
     ranges::copy(tokens, ostream_iterator<pair<const token, long>>(cout));
+
+    return 0;
 }
